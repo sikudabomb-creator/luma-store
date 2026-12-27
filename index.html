@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luma Arc — Golden hour, on demand.</title>
+    <meta
+      name="description"
+      content="Meet Luma Arc: a palm-sized rechargeable sunset lamp with three warm light moods and a 12-hour battery. Free shipping over $45 and a 30-night glow trial."
+    />
+    <meta name="theme-color" content="#f6f0e7" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div id="storefront">
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-bag" viewBox="0 0 24 24">
+        <path d="M5.5 8.5h13l1 11.5h-15l1-11.5Z" />
+        <path d="M9 8.5V6.8a3 3 0 0 1 6 0v1.7" />
+      </symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M4 12h15M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24">
+        <path d="M20 12H5M11 6l-6 6 6 6" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m4.5 12.5 5 5 10-11" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="4.5" y="10" width="15" height="10.5" rx="2.5" />
+        <path d="M8 10V7.5a4 4 0 0 1 8 0V10" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4.2" />
+        <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3.2 19 6v5.7c0 4.2-2.9 7.2-7 9.1-4.1-1.9-7-4.9-7-9.1V6l7-2.8Z" />
+        <path d="m8.8 11.9 2.2 2.2 4.4-4.5" />
+      </symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24">
+        <path d="M3 6.5h11v10H3zM14 10h4l3 3.2v3.3h-7z" />
+        <circle cx="7.2" cy="17.7" r="1.8" />
+        <circle cx="17.5" cy="17.7" r="1.8" />
+      </symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24">
+        <path d="M19.5 4.5c-8.6-.5-14 2.6-14 8.6 0 2.6 1.9 4.7 4.6 4.7 6 0 9.4-4.9 9.4-13.3Z" />
+        <path d="M5 20c1.7-4.4 4.9-7.6 9.5-9.6" />
+      </symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24">
+        <path d="M5 12h14" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M5 12h14M12 5v14" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5.5M12 7.6v.2" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="3.5" y="6" width="17" height="12.5" rx="2.5" />
+        <path d="m4.5 8 7.5 5.5L19.5 8" />
+      </symbol>
+    </svg>
+
+    <div class="announcement">
+      <div class="container announcement__inner">
+        <span>Free shipping on orders $45+</span>
+        <span class="announcement__dot" aria-hidden="true"></span>
+        <span>30-night glow trial</span>
+        <span class="announcement__dot announcement__dot--extra" aria-hidden="true"></span>
+        <span class="announcement__extra">Ships in 1–2 business days</span>
+      </div>
+    </div>
+
+    <header class="site-header" id="site-header">
+      <div class="container header__inner">
+        <a class="brand" href="#top" aria-label="Luma home">luma<span class="brand__dot">.</span></a>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="#shop">Shop Luma</a>
+          <a href="#why">Why Luma</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header__actions">
+          <span class="header__from">From $39</span>
+          <button class="cart-button" type="button" data-open-cart aria-label="Open shopping bag">
+            <svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg>
+            <span class="cart-button__label">Bag</span>
+            <span class="cart-count js-cart-count">0</span>
+          </button>
+          <button
+            class="menu-button"
+            id="menu-button"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu">
+        <nav class="mobile-menu__nav" aria-label="Mobile">
+          <a href="#shop">Shop Luma <span>01</span></a>
+          <a href="#why">Why Luma <span>02</span></a>
+          <a href="#reviews">Reviews <span>03</span></a>
+          <a href="#faq">FAQ <span>04</span></a>
+        </nav>
+        <div class="mobile-menu__foot">
+          <p>Golden hour, on demand. From $39.</p>
+          <button class="btn btn--primary btn--full" type="button" data-open-cart>
+            View bag <span class="js-cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div class="hero__wash" aria-hidden="true"></div>
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow hero__eyebrow hero-in" style="--d: 0.05s">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              The pocket-sized sunset lamp
+            </p>
+            <h1 class="hero__title hero-in" style="--d: 0.12s">
+              Golden hour,<br /><em>on demand.</em>
+            </h1>
+            <p class="hero__lede hero-in" style="--d: 0.2s">
+              A palm-sized lamp that turns any wall into a warm, slow sunset. Three moods, 12 hours
+              of glow, zero cords.
+            </p>
+            <div class="hero__actions hero-in" style="--d: 0.28s">
+              <a class="btn btn--primary" href="#shop">
+                Shop Luma
+                <span class="btn__divider" aria-hidden="true"></span>
+                <span class="btn__soft">from $39</span>
+              </a>
+              <a class="btn btn--ghost" href="#why">
+                <span class="play-dot" aria-hidden="true">
+                  <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2.4 9 6l-5 3.6V2.4Z" /></svg>
+                </span>
+                See how it glows
+              </a>
+            </div>
+            <div class="hero__proof hero-in" style="--d: 0.36s">
+              <div class="avatar-stack" aria-hidden="true">
+                <span style="--avatar: #c7603a">M</span>
+                <span style="--avatar: #66704e">D</span>
+                <span style="--avatar: #cda37a">P</span>
+                <span class="avatar-stack__more">2k+</span>
+              </div>
+              <div>
+                <div class="stars" aria-label="Rated 4.8 out of 5 stars">
+                  <span aria-hidden="true">★★★★★</span>
+                </div>
+                <p><strong>4.8</strong> sample rating · 2,300+ reviews</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero__visual">
+            <div class="hero__sun" aria-hidden="true"></div>
+            <figure class="hero__photo-wrap hero-in" style="--d: 0.16s">
+              <img
+                class="hero__photo"
+                src="/images/studio-terracotta.jpg"
+                alt="Luma Arc portable sunset lamp in terracotta, glowing softly on a travertine plinth"
+                width="880"
+                height="1184"
+                fetchpriority="high"
+              />
+              <figcaption class="hero__caption">
+                <span class="hero__caption-dot" aria-hidden="true"></span>
+                Luma Arc in Terracotta
+              </figcaption>
+            </figure>
+
+            <div class="hero__card hero__card--battery hero-in" style="--d: 0.44s">
+              <span class="hero__card-icon" aria-hidden="true">
+                <svg class="icon"><use href="#i-sun"></use></svg>
+              </span>
+              <div>
+                <strong>12 hrs</strong>
+                <span>of cozy battery</span>
+              </div>
+            </div>
+
+            <div class="hero__card hero__card--moods hero-in" style="--d: 0.52s">
+              <div class="mood-dots" aria-hidden="true">
+                <i style="--m: #f6ab55"></i>
+                <i style="--m: #e98877"></i>
+                <i style="--m: #bd4b2f"></i>
+              </div>
+              <div>
+                <strong>3 moods</strong>
+                <span>Golden · Rose · Ember</span>
+              </div>
+            </div>
+
+            <div class="hero__seal hero-in" style="--d: 0.6s" aria-hidden="true">
+              <svg viewBox="0 0 124 124">
+                <defs>
+                  <path
+                    id="seal-path"
+                    d="M62,62 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"
+                  />
+                </defs>
+                <circle cx="62" cy="62" r="59" class="hero__seal-bg" />
+                <text class="hero__seal-text">
+                  <textPath href="#seal-path" startOffset="0">
+                    30-NIGHT GLOW TRIAL · 30-NIGHT GLOW TRIAL ·
+                  </textPath>
+                </text>
+                <g class="hero__seal-sun">
+                  <circle cx="62" cy="62" r="7" />
+                  <path
+                    d="M62 44v6M62 74v6M44 62h6M74 62h6M49.3 49.3l4.2 4.2M70.5 70.5l4.2 4.2M74.7 49.3l-4.2 4.2M53.5 70.5l-4.2 4.2"
+                  />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Marquee -->
+      <section class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span>Warm light, anywhere</span><i>✦</i>
+            <span>12-hour battery</span><i>✦</i>
+            <span>Three sunset moods</span><i>✦</i>
+            <span>Free shipping over $45</span><i>✦</i>
+            <span>30-night glow trial</span><i>✦</i>
+          </div>
+          <div class="marquee__group">
+            <span>Warm light, anywhere</span><i>✦</i>
+            <span>12-hour battery</span><i>✦</i>
+            <span>Three sunset moods</span><i>✦</i>
+            <span>Free shipping over $45</span><i>✦</i>
+            <span>30-night glow trial</span><i>✦</i>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product configurator -->
+      <section class="section product" id="shop">
+        <div class="container">
+          <div class="product__grid">
+            <div class="gallery">
+              <div class="gallery__stage">
+                <span class="chip gallery__badge">Bestseller</span>
+                <button
+                  class="chip gallery__chip"
+                  type="button"
+                  id="gallery-tilt-chip"
+                  aria-label="About Luma's tilting lens"
+                >
+                  <svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>
+                  270° tilt
+                </button>
+                <img
+                  class="gallery__image"
+                  id="gallery-main"
+                  src="/images/studio-terracotta.jpg"
+                  alt="Luma Arc portable sunset lamp in Terracotta on a travertine plinth"
+                  width="880"
+                  height="1184"
+                />
+                <div class="gallery__controls">
+                  <button class="gallery__arrow" id="gallery-prev" type="button" aria-label="Previous photo">
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>
+                  </button>
+                  <span class="gallery__index" id="gallery-index">1 / 3</span>
+                  <button class="gallery__arrow" id="gallery-next" type="button" aria-label="Next photo">
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="gallery__thumbs" id="gallery-thumbs" role="group" aria-label="Product photos"></div>
+              <p class="gallery__caption" id="gallery-caption">
+                The full Luma Arc, shown in your selected finish.
+              </p>
+            </div>
+
+            <div class="buybox">
+              <p class="eyebrow">Meet Luma Arc</p>
+              <h2 class="section-title product__title">A little sun.<br /><em>Whenever you need one.</em></h2>
+
+              <div class="rating-row">
+                <a href="#reviews" class="stars" aria-label="Rated 4.8 out of 5 stars">
+                  <span aria-hidden="true">★★★★★</span>
+                </a>
+                <span><strong>4.8</strong> · 2,314 sample reviews</span>
+                <span class="rating-row__dot" aria-hidden="true"></span>
+                <span>30-night trial</span>
+              </div>
+
+              <div class="price-row" aria-live="polite">
+                <span class="price" id="product-price">$39</span>
+                <span class="price-compare" id="product-compare">$52</span>
+                <span class="pill pill--save" id="product-save">Save 25%</span>
+              </div>
+
+              <p class="buybox__desc">
+                A rechargeable, tilt-anywhere sunset lamp with a soft-touch ribbed body. Twist to
+                pick your mood, tilt to paint the room, and let the day wind down.
+              </p>
+
+              <div class="option-group">
+                <div class="option-head">
+                  <span class="option-label" id="finish-heading">Finish</span>
+                  <span class="option-value" id="finish-label">Terracotta — Warm, sun-baked clay</span>
+                </div>
+                <div class="swatches" id="finish-swatches" role="radiogroup" aria-labelledby="finish-heading"></div>
+              </div>
+
+              <div class="option-group">
+                <div class="option-head">
+                  <span class="option-label" id="bundle-heading">Choose your glow</span>
+                  <span class="option-value" id="bundle-hint">Free shipping on orders $45+</span>
+                </div>
+                <div class="bundles" id="bundle-options" role="radiogroup" aria-labelledby="bundle-heading"></div>
+              </div>
+
+              <div class="buybox__cta">
+                <button class="btn btn--primary btn--full btn--bag" id="add-to-bag" type="button">
+                  <span>Add to bag</span>
+                  <span class="btn__divider" aria-hidden="true"></span>
+                  <span id="add-to-bag-price">$39</span>
+                </button>
+                <button class="btn btn--secondary btn--full" id="buy-now" type="button">Buy it now</button>
+              </div>
+
+              <p class="buybox__ship" id="product-microcopy">
+                <svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg>
+                <span>Add $6 more to unlock free shipping.</span>
+              </p>
+
+              <ul class="feature-list">
+                <li>
+                  <span class="feature-list__check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+                  <span><strong>Three sunset moods.</strong> Golden, Rose and Ember, all in one twist.</span>
+                </li>
+                <li>
+                  <span class="feature-list__check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+                  <span><strong>12-hour battery.</strong> USB-C charging in about 2 hours; use it cord-free all evening.</span>
+                </li>
+                <li>
+                  <span class="feature-list__check" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+                  <span><strong>Palm-sized, 4.3 in tall.</strong> A weighted base and 270° tilt lens for any surface.</span>
+                </li>
+              </ul>
+
+              <div class="trust-row">
+                <span><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg> 30-night trial</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-leaf"></use></svg> 1-year warranty</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-truck"></use></svg> Tracked delivery</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why Luma -->
+      <section class="section section--dark why" id="why">
+        <div class="container">
+          <div class="why__head">
+            <div>
+              <p class="eyebrow eyebrow--light">Why you’ll love it</p>
+              <h2 class="section-title section-title--light">Small lamp.<br /><em>Big atmosphere.</em></h2>
+            </div>
+            <p class="why__intro">
+              No smart-home setup. No tangled cords. Just twist, tilt and let Luma turn an ordinary
+              evening into somewhere you want to stay.
+            </p>
+          </div>
+
+          <div class="why__grid">
+            <article class="why-card">
+              <div class="why-visual why-visual--moods" aria-hidden="true">
+                <span class="why-visual__num">01</span>
+                <div class="mood-sun mood-sun--back"></div>
+                <div class="mood-sun mood-sun--mid"></div>
+                <div class="mood-sun mood-sun--front"></div>
+                <div class="mood-labels">
+                  <span>Golden</span><span>Rose</span><span>Ember</span>
+                </div>
+              </div>
+              <h3>Three moods, one twist</h3>
+              <p>
+                Golden for dinner parties. Rose for slow baths. Ember for film nights. Twist the
+                head to find your light, then tilt the lens up to 270°.
+              </p>
+            </article>
+
+            <article class="why-card">
+              <div class="why-visual why-visual--battery" aria-hidden="true">
+                <span class="why-visual__num">02</span>
+                <div class="dial">
+                  <div class="dial__inner">
+                    <svg class="icon"><use href="#i-sun"></use></svg>
+                    <strong>12h</strong>
+                    <span>of glow</span>
+                  </div>
+                </div>
+              </div>
+              <h3>All evening, unplugged</h3>
+              <p>
+                A full charge keeps Luma glowing for up to 12 hours. Recharge with any USB-C cable
+                in about 2 hours, or leave it plugged in.
+              </p>
+            </article>
+
+            <article class="why-card">
+              <div class="why-visual why-visual--pack" aria-hidden="true">
+                <span class="why-visual__num">03</span>
+                <div class="pack-rings">
+                  <span class="pack-ring pack-ring--one"></span>
+                  <span class="pack-ring pack-ring--two"></span>
+                  <span class="pack-ring pack-ring--three"></span>
+                </div>
+                <span class="pack-chip pack-chip--a">4.3 in</span>
+                <span class="pack-chip pack-chip--b">0.4 lb</span>
+                <span class="pack-chip pack-chip--c">USB-C</span>
+              </div>
+              <h3>Goes wherever you do</h3>
+              <p>
+                Smaller than a coffee mug, with a woven loop for hooks and bags. Move it from desk
+                to bedside to balcony in one hand.
+              </p>
+            </article>
+          </div>
+
+          <div class="stats">
+            <div><strong>12 hrs</strong><span>glow per charge</span></div>
+            <div><strong>270°</strong><span>tilting lens</span></div>
+            <div><strong>4.3 in</strong><span>palm-sized height</span></div>
+            <div><strong>3</strong><span>hand-tuned light moods</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Story / ritual -->
+      <section class="section story">
+        <div class="container story__grid">
+          <figure class="story__photo">
+            <img
+              src="/images/lifestyle-dusk.jpg"
+              alt="Luma Arc glowing on a travertine side table beside a linen sofa at dusk"
+              width="880"
+              height="1184"
+              loading="lazy"
+            />
+            <figcaption>
+              <span>Evening, 7:42 pm.</span>
+              <span>Living room, somewhere quiet.</span>
+            </figcaption>
+          </figure>
+
+          <div class="story__content">
+            <p class="eyebrow">The Luma ritual</p>
+            <h2 class="section-title">Some evenings deserve <em>softer light.</em></h2>
+            <p class="story__lede">
+              Big lights are for to-do lists. Luma is for the hours after. Its warm halo softens
+              every corner and gives your brain the cue that the day is done.
+            </p>
+
+            <ol class="steps">
+              <li>
+                <span class="steps__num">01</span>
+                <div>
+                  <h3>Unbox</h3>
+                  <p>Pull Luma out of its linen pouch. It arrives charged and ready for its first sunset.</p>
+                </div>
+              </li>
+              <li>
+                <span class="steps__num">02</span>
+                <div>
+                  <h3>Twist</h3>
+                  <p>Pick Golden, Rose or Ember, then tilt the lens to wash a wall, a ceiling or a bookshelf.</p>
+                </div>
+              </li>
+              <li>
+                <span class="steps__num">03</span>
+                <div>
+                  <h3>Unwind</h3>
+                  <p>Set it on the table or hang it by its loop. One charge keeps the glow going for up to 12 hours.</p>
+                </div>
+              </li>
+            </ol>
+
+            <a class="text-link" href="#shop">Find your finish <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reviews -->
+      <section class="section reviews" id="reviews">
+        <div class="container">
+          <div class="reviews__head">
+            <div>
+              <p class="eyebrow">Sample reviews · Illustrative content</p>
+              <h2 class="section-title">Loved in <em>2,300+</em> homes.</h2>
+            </div>
+            <div class="reviews__score">
+              <span class="reviews__big">4.8</span>
+              <div>
+                <div class="stars" aria-label="Rated 4.8 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+                <p>Sample rating · 2,314 reviews</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reviews__grid">
+            <article class="review review--feature">
+              <div class="review__feature-top">
+                <span class="review__mark" aria-hidden="true">“</span>
+                <div class="stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+              </div>
+              <blockquote>
+                I bought it as a “maybe” and now it’s the first thing I turn on every evening. My
+                studio finally feels like a place I can exhale.
+              </blockquote>
+              <div class="review__author">
+                <span class="review__avatar" style="--avatar: #d96c43">M</span>
+                <div><strong>Maya R.</strong><span>Sample review · Terracotta</span></div>
+              </div>
+            </article>
+
+            <article class="review">
+              <div class="review__top">
+                <div class="stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+                <span class="review__tag">Dinner parties</span>
+              </div>
+              <h3>The dinner-party trick</h3>
+              <p>
+                Dimmed the big lights, tilted Luma toward the wall, and suddenly everyone was asking
+                where the sunset came from. It’s now our table centerpiece.
+              </p>
+              <div class="review__author">
+                <span class="review__avatar" style="--avatar: #6f7756">D</span>
+                <div><strong>Daniel K.</strong><span>Sample review · Olive</span></div>
+              </div>
+            </article>
+
+            <article class="review">
+              <div class="review__top">
+                <div class="stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+                <span class="review__tag">Desk to bedside</span>
+              </div>
+              <h3>Tiny, but mighty</h3>
+              <p>
+                It’s smaller than my coffee mug and still fills half the room with the warmest glow.
+                I take it from my desk to my bedside every night.
+              </p>
+              <div class="review__author">
+                <span class="review__avatar" style="--avatar: #c49a72">P</span>
+                <div><strong>Priya S.</strong><span>Sample review · Oat</span></div>
+              </div>
+            </article>
+
+            <article class="review">
+              <div class="review__top">
+                <div class="stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+                <span class="review__tag">Family favorite</span>
+              </div>
+              <h3>Our new bedtime cue</h3>
+              <p>
+                We turn on Luma instead of the overhead light after dinner. The kids wind down
+                faster, and honestly, so do we. Rose mode is our favorite.
+              </p>
+              <div class="review__author">
+                <span class="review__avatar" style="--avatar: #b95c3a">J</span>
+                <div><strong>Jonas &amp; Ellie</strong><span>Sample reviews · Terracotta</span></div>
+              </div>
+            </article>
+
+            <article class="review">
+              <div class="review__top">
+                <div class="stars" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+                <span class="review__tag">Gift-worthy</span>
+              </div>
+              <h3>Bought a second one</h3>
+              <p>
+                The battery really does last. Mine goes from the kitchen counter to the balcony
+                without a cable. I came back for an olive one for my sister.
+              </p>
+              <div class="review__author">
+                <span class="review__avatar" style="--avatar: #4f5a3e">S</span>
+                <div><strong>Sam T.</strong><span>Sample review · Olive</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section faq" id="faq">
+        <div class="container faq__grid">
+          <div class="faq__intro">
+            <p class="eyebrow">Good to know</p>
+            <h2 class="section-title">Good questions,<br /><em>glowing answers.</em></h2>
+            <p class="faq__lede">
+              Everything about shipping, glow time and our 30-night trial. Still unsure? A real
+              person is one email away.
+            </p>
+            <button class="help-card" type="button" data-policy="contact">
+              <span class="help-card__icon" aria-hidden="true"><svg class="icon"><use href="#i-sun"></use></svg></span>
+              <span>
+                <strong>Still curious?</strong>
+                <small data-support-email>hello@luma.example</small>
+                <small>Replies within 1 business day</small>
+              </span>
+              <span class="help-card__arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="faq__list">
+            <details name="faq" open>
+              <summary>Where does Luma ship from?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__answer">
+                <p>
+                  Orders are dispatched by our fulfilment partner within 1–2 business days. You’ll
+                  get a tracking link by email as soon as your parcel leaves the studio. Packaging
+                  is protective and unbranded, so your lamp arrives safely and discreetly.
+                </p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>How long does delivery take?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__answer">
+                <p>
+                  Standard delivery takes 5–8 business days after dispatch and is free on orders of
+                  $45 or more. Express delivery takes 2–4 business days and costs $12. You’ll see
+                  your estimated arrival before you place an order.
+                </p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>How do the three light moods work?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__answer">
+                <p>
+                  Twist the lamp head to cycle through Golden, Rose and Ember. Golden is a soft
+                  amber sunset, Rose adds a blush-pink edge, and Ember is a deeper, fiery glow.
+                  Tilt the lens up to 270° to wash a wall, ceiling or tabletop.
+                </p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>How long does the battery last?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__answer">
+                <p>
+                  Up to 12 hours of glow on a full charge. Recharge with the included USB-C cable
+                  in about 2 hours, or leave Luma plugged in for all-evening light.
+                </p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>What if Luma is not for me?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__answer">
+                <p>
+                  You have 30 nights to try it at home. If it’s not your glow, email us within 30
+                  nights of delivery for a prepaid return and a full refund. Returned lamps should
+                  be in their original condition.
+                </p>
+              </div>
+            </details>
+            <details name="faq">
+              <summary>Is Luma covered by a warranty?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__answer">
+                <p>
+                  Yes. Every Luma Arc has a one-year warranty covering the LED, battery and charging
+                  faults. Send us a photo and your order number and we’ll make it right.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing CTA -->
+      <section class="section cta">
+        <div class="container">
+          <div class="cta__card">
+            <div class="cta__orb" aria-hidden="true"></div>
+            <div class="cta__copy">
+              <p class="eyebrow eyebrow--light">Your golden hour is waiting</p>
+              <h2>Bring the <em>golden hour</em> home.</h2>
+              <p>
+                Free shipping over $45. Thirty nights to fall in love. A softer evening, from $39.
+              </p>
+              <div class="cta__actions">
+                <a class="btn btn--cream" href="#shop">
+                  Shop Luma
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                </a>
+                <span class="cta__note">Ships in 1–2 business days</span>
+              </div>
+            </div>
+            <figure class="cta__photo">
+              <img
+                src="/images/studio-oat.jpg"
+                alt="Luma Arc sunset lamp in Oat, glowing on a stone plinth"
+                width="880"
+                height="1184"
+                loading="lazy"
+              />
+              <figcaption>
+                <span class="cta__photo-dot" aria-hidden="true"></span>
+                30-night glow trial
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a class="brand" href="#top" aria-label="Luma home">luma<span class="brand__dot">.</span></a>
+            <p>
+              Small lamps for slower evenings. Designed with care in Portland and shipped by our
+              fulfilment partner, wherever the evening finds you.
+            </p>
+          </div>
+          <div class="footer__col">
+            <h3>Explore</h3>
+            <a href="#shop">Shop Luma Arc</a>
+            <a href="#why">Why Luma</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div class="footer__col">
+            <h3>Help</h3>
+            <button type="button" data-policy="shipping">Shipping &amp; delivery</button>
+            <button type="button" data-policy="returns">30-night trial &amp; returns</button>
+            <button type="button" data-policy="privacy">Privacy</button>
+            <button type="button" data-policy="contact">Contact us</button>
+          </div>
+          <div class="footer__col footer__col--hello">
+            <h3>Say hello</h3>
+            <a href="mailto:hello@luma.example" data-support-email>hello@luma.example</a>
+            <p>Mon–Fri · 9am–5pm PT<br />Replies within 1 business day.</p>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p>© <span id="year">2026</span> Luma Home Goods. All rights reserved.</p>
+          <p class="footer__demo" id="footer-mode-note">Checking checkout status…</p>
+        </div>
+      </div>
+    </footer>
+    </div>
+
+    <!-- Cart drawer -->
+    <div class="layer" id="cart-layer" hidden>
+      <div class="layer__scrim" data-close-layer></div>
+      <aside
+        class="drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cart-title"
+        tabindex="-1"
+      >
+        <header class="drawer__head">
+          <div>
+            <p class="eyebrow">Your bag</p>
+            <h2 id="cart-title">The glow hauler <span class="drawer__count js-cart-count">0</span></h2>
+          </div>
+          <button class="icon-button" type="button" data-close-layer aria-label="Close shopping bag">
+            <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+          </button>
+        </header>
+
+        <div class="drawer__ship" id="ship-meter">
+          <p id="ship-progress-text">Add $45 more to unlock free shipping.</p>
+          <div class="progress" role="progressbar" aria-label="Progress toward free shipping" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ship-progress">
+            <span id="ship-progress-fill"></span>
+          </div>
+        </div>
+
+        <div class="drawer__body">
+          <div class="cart-empty" id="cart-empty">
+            <span class="cart-empty__sun" aria-hidden="true"><svg class="icon"><use href="#i-sun"></use></svg></span>
+            <h3>Your bag is feeling a little dim.</h3>
+            <p>Add a Luma and bring the golden hour home.</p>
+            <button class="btn btn--primary" type="button" data-close-layer data-scroll-shop>
+              Shop Luma <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+            </button>
+          </div>
+          <ul class="cart-items" id="cart-items" aria-label="Items in your bag"></ul>
+        </div>
+
+        <footer class="drawer__foot" id="cart-foot">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="cart-subtotal">$0</strong>
+          </div>
+          <p class="summary-note" id="cart-ship-summary">Shipping calculated at checkout.</p>
+          <button class="btn btn--primary btn--full" id="cart-checkout-btn" type="button">
+            Checkout <span class="btn__divider" aria-hidden="true"></span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </button>
+          <button class="link-button" type="button" data-close-layer>Continue shopping</button>
+          <p class="secure-note" id="cart-secure-text">
+            <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+            <span>Secure checkout</span>
+          </p>
+        </footer>
+      </aside>
+    </div>
+
+    <!-- Checkout modal -->
+    <div class="layer" id="checkout-layer" hidden>
+      <div class="layer__scrim" data-close-layer></div>
+      <section
+        class="checkout checkout--review"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="checkout-title"
+        tabindex="-1"
+      >
+        <header class="checkout__head">
+          <div class="checkout__brand">
+            <a class="brand brand--small" href="#top" aria-label="Luma home">luma<span class="brand__dot">.</span></a>
+            <span class="checkout__pill" id="checkout-mode-pill">Secure checkout</span>
+          </div>
+          <h2 id="checkout-title" class="checkout__title">Review &amp; pay</h2>
+          <button class="icon-button" type="button" data-close-layer aria-label="Close checkout">
+            <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+          </button>
+        </header>
+
+        <div id="checkout-view">
+          <div class="checkout__grid checkout__grid--review">
+            <div class="checkout__form-col">
+              <div class="demo-banner" id="checkout-banner" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                <div>
+                  <strong id="checkout-banner-title">Preview mode</strong>
+                  <p id="checkout-banner-text">No payment is taken. This demo order is saved so you can try the whole flow.</p>
+                </div>
+              </div>
+
+              <div class="checkout-step">
+                <h3 class="checkout-step__title"><span>01</span> Delivery</h3>
+                <div class="ship-options" id="delivery-options" role="radiogroup" aria-label="Delivery method">
+                  <label class="ship-option">
+                    <input type="radio" name="delivery" value="standard" checked />
+                    <span class="ship-option__box">
+                      <span class="radio-dot" aria-hidden="true"></span>
+                      <span class="ship-option__text">
+                        <strong>Standard</strong>
+                        <small>5–8 business days after dispatch</small>
+                      </span>
+                      <span class="ship-option__price" id="standard-ship-price">$4.95</span>
+                    </span>
+                  </label>
+                  <label class="ship-option">
+                    <input type="radio" name="delivery" value="express" />
+                    <span class="ship-option__box">
+                      <span class="radio-dot" aria-hidden="true"></span>
+                      <span class="ship-option__text">
+                        <strong>Express</strong>
+                        <small>2–4 business days after dispatch</small>
+                      </span>
+                      <span class="ship-option__price">$12</span>
+                    </span>
+                  </label>
+                </div>
+                <p class="checkout-step__note" id="delivery-note">Estimated arrival is shown before you pay.</p>
+              </div>
+
+              <div class="checkout-step">
+                <h3 class="checkout-step__title"><span>02</span> Contact &amp; shipping</h3>
+                <p class="checkout-handoff" id="checkout-handoff-copy">
+                  Enter your email and shipping address on the secure Stripe checkout page.
+                </p>
+                <ul class="checkout-perks">
+                  <li>
+                    <span class="checkout-perks__icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"></use></svg></span>
+                    <span><strong>Email receipt</strong><small>Order confirmation lands in your inbox right away.</small></span>
+                  </li>
+                  <li>
+                    <span class="checkout-perks__icon" aria-hidden="true"><svg class="icon"><use href="#i-truck"></use></svg></span>
+                    <span><strong>Tracked delivery</strong><small>We email your tracking link as soon as it ships.</small></span>
+                  </li>
+                  <li>
+                    <span class="checkout-perks__icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span>
+                    <span><strong>30-night glow trial</strong><small>Not your glow? Return it within 30 nights for a refund.</small></span>
+                  </li>
+                </ul>
+              </div>
+
+              <button class="btn btn--primary btn--full checkout__submit" id="checkout-pay-btn" type="button">
+                <span id="checkout-pay-label">Pay securely with Stripe</span>
+                <span class="btn__divider" aria-hidden="true"></span>
+                <span id="checkout-btn-total">$0</span>
+              </button>
+              <p class="checkout__error" id="checkout-error" role="alert" hidden></p>
+              <p class="checkout__terms" id="checkout-terms">
+                By continuing you agree to our
+                <button type="button" data-policy="returns">30-night trial terms</button>
+                and <button type="button" data-policy="privacy">privacy policy</button>.
+              </p>
+            </div>
+
+            <aside class="checkout__summary" aria-label="Order summary">
+              <div class="checkout__summary-inner">
+                <h2 class="checkout__summary-title">Order summary</h2>
+                <ul class="co-items" id="checkout-items"></ul>
+                <div class="co-totals">
+                  <div><span>Subtotal</span><span id="co-subtotal">$0</span></div>
+                  <div><span>Shipping</span><span id="co-shipping">$0</span></div>
+                  <div id="co-tax-row" hidden><span>Tax</span><span id="co-tax-note">Calculated on Stripe checkout</span></div>
+                  <div id="co-discount-note" hidden><span>Promo code</span><span>Add on Stripe checkout</span></div>
+                  <div class="co-total">
+                    <span>Total <small>USD</small></span>
+                    <strong id="co-total">$0</strong>
+                  </div>
+                </div>
+                <div class="co-guarantee">
+                  <span class="co-guarantee__icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span>
+                  <div>
+                    <strong>30-night glow trial</strong>
+                    <p>Not your glow? Return it within 30 nights for a full refund, with prepaid shipping.</p>
+                  </div>
+                </div>
+                <p class="co-demo-note" id="co-demo-note">Secure payment powered by Stripe. You will finish on Stripe’s secure checkout page.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Order success page -->
+    <main class="success-page" id="order-success-page" hidden>
+      <header class="success-top">
+        <div class="container success-top__inner">
+          <a class="brand" href="/" aria-label="Luma home">luma<span class="brand__dot">.</span></a>
+          <a class="success-top__link" href="/#shop">Back to the shop <span aria-hidden="true">→</span></a>
+        </div>
+      </header>
+      <div class="container success-wrap">
+        <div id="order-success-content" aria-live="polite">
+          <div class="success-card success-card--loading">
+            <span class="success-spinner" aria-hidden="true"></span>
+            <h1>Confirming your order…</h1>
+            <p>Hang tight while we check your payment with Stripe.</p>
+          </div>
+        </div>
+      </div>
+      <footer class="success-foot">
+        <div class="container success-foot__inner">
+          <p>Need help with your order? Email <a href="mailto:hello@luma.example" data-support-email>hello@luma.example</a>.</p>
+          <p>© <span id="success-year">2026</span> Luma Home Goods</p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Policy / info modal -->
+    <div class="layer" id="info-layer" hidden>
+      <div class="layer__scrim" data-close-layer></div>
+      <section class="info-modal" role="dialog" aria-modal="true" aria-labelledby="info-title" tabindex="-1">
+        <header class="info-modal__head">
+          <h2 id="info-title">Shipping &amp; delivery</h2>
+          <button class="icon-button" type="button" data-close-layer aria-label="Close">
+            <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+          </button>
+        </header>
+        <div class="info-modal__body" id="info-body"></div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="sr-status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

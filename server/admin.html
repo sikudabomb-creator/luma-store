@@ -1,0 +1,2140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Luma · Owner dashboard</title>
+    <style>
+      :root {
+        --ink: #211a15;
+        --ink-2: #3d332b;
+        --paper: #f6f0e7;
+        --card: #fffaf4;
+        --line: #e3d5c4;
+        --muted: #6b6056;
+        --clay: #c1502a;
+        --clay-dark: #9c3d1e;
+        --olive: #56633c;
+        --amber: #9a6700;
+        --danger: #b42318;
+        --shadow: 0 18px 50px rgba(33, 26, 21, 0.09);
+        --radius: 20px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      a {
+        color: var(--clay);
+      }
+      .topbar {
+        background: var(--ink);
+        color: var(--paper);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+      .topbar-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        color: var(--paper);
+        text-decoration: none;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -1px;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      .brand span {
+        color: #f0945d;
+      }
+      .brand small {
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: #d8c8b8;
+      }
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .mode-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #f4e9dc;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      .mode-pill::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #e5a00d;
+      }
+      .mode-pill.live::before {
+        background: #4ade80;
+      }
+      .mode-pill.demo::before {
+        background: #f0945d;
+      }
+      .mode-pill.unavailable::before {
+        background: #f87171;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 38px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        font-weight: 650;
+        font-size: 13px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      .btn:hover {
+        border-color: #c9b39c;
+        transform: translateY(-1px);
+      }
+      .btn:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      button:focus-visible {
+        outline: 3px solid rgba(193, 80, 42, 0.35);
+        outline-offset: 2px;
+      }
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .btn.primary {
+        background: var(--clay);
+        border-color: var(--clay);
+        color: #fff9f2;
+      }
+      .btn.primary:hover {
+        background: var(--clay-dark);
+        border-color: var(--clay-dark);
+      }
+      .btn.dark {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.2);
+        color: #f4e9dc;
+      }
+      .btn.dark:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+      .btn.ghost {
+        background: transparent;
+      }
+      .btn.small {
+        min-height: 32px;
+        padding: 5px 12px;
+        font-size: 12px;
+      }
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 26px 24px 64px;
+        display: grid;
+        gap: 20px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: 0 4px 18px rgba(33, 26, 21, 0.04);
+      }
+      .section-title {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: -0.3px;
+        margin: 0;
+      }
+      .eyebrow {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 8px;
+      }
+      /* Setup panel */
+      .setup {
+        padding: 20px 22px;
+      }
+      .setup-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .setup-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12.5px;
+      }
+      .setup-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 10px;
+      }
+      .setup-item {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 12px 13px;
+        border-radius: 14px;
+        background: #fbf5ed;
+        border: 1px solid var(--line);
+      }
+      .setup-dot {
+        flex: 0 0 auto;
+        width: 18px;
+        height: 18px;
+        margin-top: 1px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        font-weight: 800;
+        color: #fff;
+        background: #8d8176;
+      }
+      .setup-item.ok .setup-dot {
+        background: var(--olive);
+      }
+      .setup-item.warn .setup-dot {
+        background: var(--amber);
+      }
+      .setup-item.bad .setup-dot {
+        background: var(--danger);
+      }
+      .setup-item.info .setup-dot {
+        background: #7a6c5f;
+      }
+      .setup-item strong {
+        display: block;
+        font-size: 13px;
+        line-height: 1.35;
+      }
+      .setup-item span {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.45;
+        margin-top: 2px;
+        overflow-wrap: anywhere;
+      }
+      /* Stats */
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 12px;
+      }
+      .stat {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 16px 18px;
+      }
+      .stat-label {
+        margin: 0;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .stat-value {
+        margin: 6px 0 2px;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 30px;
+        line-height: 1.1;
+        font-weight: 600;
+        letter-spacing: -0.5px;
+      }
+      .stat-note {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      /* Orders */
+      .orders {
+        overflow: hidden;
+      }
+      .orders-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      .filters {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .filter-btn {
+        border: 1px solid transparent;
+        background: transparent;
+        border-radius: 999px;
+        padding: 7px 13px;
+        font-size: 13px;
+        font-weight: 650;
+        color: var(--muted);
+        cursor: pointer;
+      }
+      .filter-btn:hover {
+        background: #f3e9dc;
+        color: var(--ink);
+      }
+      .filter-btn[aria-selected='true'] {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      .search {
+        display: flex;
+        gap: 8px;
+        flex: 0 1 320px;
+        min-width: 220px;
+      }
+      .search input {
+        width: 100%;
+        min-height: 38px;
+        padding: 8px 13px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table.orders-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 780px;
+      }
+      .orders-table th {
+        text-align: left;
+        padding: 11px 16px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.1px;
+        text-transform: uppercase;
+        color: var(--muted);
+        background: #fbf5ed;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      .orders-table td {
+        padding: 14px 16px;
+        border-bottom: 1px solid #eee2d4;
+        vertical-align: middle;
+      }
+      .orders-table tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      .orders-table tbody tr:hover {
+        background: #fdf8f1;
+      }
+      .order-num {
+        font-weight: 750;
+        font-size: 14px;
+        letter-spacing: 0.2px;
+        white-space: nowrap;
+      }
+      .order-date {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 2px;
+        white-space: nowrap;
+      }
+      .cell-main {
+        font-weight: 600;
+      }
+      .cell-sub {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 2px;
+        overflow-wrap: anywhere;
+      }
+      .cell-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        align-items: center;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        white-space: nowrap;
+        background: #efe6db;
+        color: #54483d;
+      }
+      .badge.paid,
+      .badge.fulfilled,
+      .badge.submitted,
+      .badge.sent {
+        background: #e4ecd8;
+        color: #3d4a28;
+      }
+      .badge.processing,
+      .badge.pending,
+      .badge.sending,
+      .badge.queued {
+        background: #fbeccb;
+        color: #7a5200;
+      }
+      .badge.demo {
+        background: #dce8f3;
+        color: #274b68;
+      }
+      .badge.failed,
+      .badge.refunded,
+      .badge.skipped {
+        background: #f8ddd9;
+        color: #8f1d14;
+      }
+      .empty,
+      .error-box,
+      .loading-box {
+        padding: 46px 24px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .empty strong,
+      .error-box strong {
+        display: block;
+        color: var(--ink);
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 22px;
+        font-weight: 500;
+        margin-bottom: 6px;
+      }
+      .error-box strong {
+        color: var(--danger);
+      }
+      .notice {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 12px 14px;
+        border-radius: 14px;
+        font-size: 13px;
+        line-height: 1.5;
+        background: #fbf1dc;
+        border: 1px solid #ecd6a8;
+        color: #6b4700;
+      }
+      .notice.demo {
+        background: #e8f0f7;
+        border-color: #c6d8e8;
+        color: #254a67;
+      }
+      .notice.info {
+        background: #f4ede4;
+        border-color: var(--line);
+        color: var(--ink-2);
+      }
+      /* Drawer */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(25, 19, 15, 0.5);
+        z-index: 60;
+        display: flex;
+        justify-content: flex-end;
+        backdrop-filter: blur(2px);
+      }
+      .drawer {
+        width: min(620px, 100vw);
+        height: 100%;
+        overflow-y: auto;
+        background: var(--card);
+        box-shadow: -18px 0 50px rgba(20, 15, 11, 0.22);
+        display: flex;
+        flex-direction: column;
+        animation: drawer-in 0.22s ease;
+      }
+      @keyframes drawer-in {
+        from {
+          transform: translateX(28px);
+          opacity: 0.4;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+      .drawer-head {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 18px 22px 14px;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+      }
+      .drawer-head h2 {
+        margin: 0;
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 27px;
+        font-weight: 600;
+        letter-spacing: -0.4px;
+      }
+      .icon-btn {
+        flex: 0 0 auto;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: #fff;
+        cursor: pointer;
+        font-size: 20px;
+        line-height: 1;
+        display: grid;
+        place-items: center;
+      }
+      .icon-btn:hover {
+        background: #f3e9dc;
+      }
+      .drawer-body {
+        padding: 18px 22px 34px;
+        display: grid;
+        gap: 16px;
+      }
+      .drawer-section {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 15px 16px;
+        background: #fffdf9;
+      }
+      .drawer-section h3 {
+        margin: 0 0 10px;
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .kv {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        gap: 6px 12px;
+        font-size: 13px;
+      }
+      .kv dt {
+        color: var(--muted);
+      }
+      .kv dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
+      .item-line {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px dashed #e7dbcd;
+        font-size: 13px;
+      }
+      .item-line:last-of-type {
+        border-bottom: 0;
+      }
+      .item-line small {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .totals {
+        margin-top: 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        display: grid;
+        gap: 4px;
+        font-size: 13px;
+      }
+      .totals div {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted);
+      }
+      .totals div.grand {
+        color: var(--ink);
+        font-weight: 750;
+        font-size: 15px;
+        padding-top: 5px;
+      }
+      .form-grid {
+        display: grid;
+        gap: 10px;
+      }
+      .field label {
+        display: block;
+        font-size: 12px;
+        font-weight: 650;
+        color: var(--ink-2);
+        margin-bottom: 4px;
+      }
+      .field input,
+      .field select {
+        width: 100%;
+        min-height: 40px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        padding: 8px 11px;
+      }
+      .field small {
+        display: block;
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 11.5px;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-top: 10px;
+      }
+      .email-row,
+      .event-row {
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 8px 0;
+        border-bottom: 1px dashed #e7dbcd;
+        font-size: 12.5px;
+      }
+      .email-row:last-child,
+      .event-row:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+      .email-meta,
+      .event-message {
+        color: var(--muted);
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+      .event-row time {
+        color: var(--muted);
+        font-size: 11.5px;
+        white-space: nowrap;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .small-text {
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translate(-50%, 30px);
+        background: var(--ink);
+        color: #fff8ef;
+        padding: 11px 18px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 100;
+        max-width: calc(100vw - 32px);
+        text-align: center;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .toast.error {
+        background: #7a1a12;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      @media (max-width: 640px) {
+        .container {
+          padding: 18px 14px 54px;
+          gap: 14px;
+        }
+        .topbar-inner {
+          padding: 12px 14px;
+        }
+        .setup {
+          padding: 16px;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .stat-value {
+          font-size: 24px;
+        }
+        .orders-head {
+          padding: 12px 14px;
+        }
+        .search {
+          flex-basis: 100%;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .kv {
+          grid-template-columns: 1fr;
+          gap: 1px 0;
+        }
+        .kv dd {
+          margin-bottom: 7px;
+        }
+        .drawer-head,
+        .drawer-body {
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/">luma<span>.</span> <small>Owner dashboard</small></a>
+        <div class="topbar-actions" id="top-actions"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card setup" aria-label="Business setup status">
+        <div class="setup-head">
+          <div>
+            <p class="eyebrow">Setup status</p>
+            <h1 class="section-title">Your store at a glance</h1>
+          </div>
+          <p>Secrets live only in <code>luma-store/.env</code> on the server.</p>
+        </div>
+        <div class="setup-grid" id="setup-grid"></div>
+      </section>
+
+      <section class="stats" id="stats" aria-label="Order stats"></section>
+
+      <section class="orders card" aria-label="Orders">
+        <div class="orders-head">
+          <div class="filters" id="filters" role="tablist" aria-label="Filter orders"></div>
+          <form class="search" id="search-form" role="search">
+            <label class="sr-only" for="search-input">Search orders</label>
+            <input id="search-input" type="search" placeholder="Search order, name or email" autocomplete="off" />
+            <button type="submit" class="btn ghost small">Search</button>
+          </form>
+        </div>
+        <div id="orders-body" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <div id="drawer-root"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var FILTERS = [
+          { id: 'all', label: 'All' },
+          { id: 'processing', label: 'To fulfil' },
+          { id: 'fulfilled', label: 'Fulfilled' },
+          { id: 'demo', label: 'Demo' },
+          { id: 'refunded', label: 'Refunded' },
+        ];
+
+        var state = {
+          filter: 'all',
+          query: '',
+          orders: [],
+          stats: null,
+          setup: null,
+          selectedId: null,
+          selected: null,
+          loading: true,
+          error: null,
+          drawerLoading: false,
+          drawerError: null,
+          editingTracking: false,
+          lastLoadedAt: null,
+        };
+
+        var toastTimer = null;
+
+        function $(id) {
+          return document.getElementById(id);
+        }
+
+        function el(tag, props) {
+          var node = document.createElement(tag);
+          var options = props || {};
+          Object.keys(options).forEach(function (key) {
+            var value = options[key];
+            if (value === null || value === undefined || value === false) return;
+            if (key === 'class') node.className = value;
+            else if (key === 'text') node.textContent = value;
+            else if (key === 'on') {
+              Object.keys(value).forEach(function (evt) {
+                node.addEventListener(evt, value[evt]);
+              });
+            } else if (key === 'disabled' || key === 'required' || key === 'selected') {
+              node[key] = Boolean(value);
+            } else if (key === 'value') {
+              node.value = value;
+            } else {
+              node.setAttribute(key, value === true ? '' : String(value));
+            }
+          });
+          for (var i = 2; i < arguments.length; i += 1) {
+            var child = arguments[i];
+            if (child === null || child === undefined || child === false) continue;
+            if (Array.isArray(child)) {
+              child.forEach(function (nested) {
+                if (nested === null || nested === undefined || nested === false) return;
+                node.append(nested.nodeType ? nested : document.createTextNode(String(nested)));
+              });
+            } else {
+              node.append(child.nodeType ? child : document.createTextNode(String(child)));
+            }
+          }
+          return node;
+        }
+
+        function money(cents, currency) {
+          var cur = String(currency || 'USD').toUpperCase();
+          try {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: cur }).format((Number(cents) || 0) / 100);
+          } catch (err) {
+            return '$' + ((Number(cents) || 0) / 100).toFixed(2);
+          }
+        }
+
+        function dateLabel(iso) {
+          if (!iso) return '—';
+          var d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return '—';
+          return d.toLocaleString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit',
+          });
+        }
+
+        function shortDate(iso) {
+          if (!iso) return '—';
+          var d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return '—';
+          return d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+        }
+
+        function toast(message, isError) {
+          var node = $('toast');
+          node.textContent = message;
+          node.className = 'toast show' + (isError ? ' error' : '');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            node.className = 'toast';
+          }, 3800);
+        }
+
+        async function api(path, options) {
+          var opts = Object.assign({ credentials: 'same-origin', headers: {} }, options || {});
+          if (opts.body && !opts.headers['Content-Type']) {
+            opts.headers['Content-Type'] = 'application/json';
+          }
+          var response = await fetch(path, opts);
+          var bodyText = await response.text();
+          var body = null;
+          try {
+            body = bodyText ? JSON.parse(bodyText) : null;
+          } catch (err) {
+            body = null;
+          }
+          if (!response.ok) {
+            var message =
+              (body && body.error) ||
+              (response.status === 401
+                ? 'Sign-in failed. Reload the page and enter your admin user and password.'
+                : 'Request failed (' + response.status + ').');
+            var error = new Error(message);
+            error.status = response.status;
+            throw error;
+          }
+          return body;
+        }
+
+        function badge(label, kind) {
+          return el('span', { class: 'badge ' + (kind || ''), text: label });
+        }
+
+        function paymentBadge(order) {
+          if (order.paymentMode === 'demo') return badge('Demo · no charge', 'demo');
+          if (order.paymentStatus === 'refunded') return badge('Refunded', 'refunded');
+          if (order.paymentStatus === 'partially_refunded') return badge('Part refunded', 'pending');
+          if (order.paymentStatus === 'paid') return badge('Paid', 'paid');
+          return badge(order.paymentStatus, 'pending');
+        }
+
+        function statusBadge(order) {
+          var map = {
+            processing: ['To fulfil', 'processing'],
+            fulfilled: ['Fulfilled', 'fulfilled'],
+            demo: ['Demo order', 'demo'],
+            refunded: ['Refunded', 'refunded'],
+          };
+          var entry = map[order.status] || [order.status, ''];
+          return badge(entry[0], entry[1]);
+        }
+
+        function supplierLabel(status) {
+          var map = {
+            not_configured: 'Manual fulfilment',
+            pending: 'Waiting to send',
+            sending: 'Sending…',
+            submitted: 'Sent to supplier',
+            failed: 'Send failed',
+          };
+          return map[status] || status || '—';
+        }
+
+        function supplierBadge(order) {
+          var map = {
+            not_configured: '',
+            pending: 'pending',
+            sending: 'sending',
+            submitted: 'submitted',
+            failed: 'failed',
+          };
+          return badge(supplierLabel(order.supplierStatus), map[order.supplierStatus] || '');
+        }
+
+        function emailBadge(status) {
+          var map = { sent: 'sent', queued: 'queued', failed: 'failed', skipped: 'skipped' };
+          var labels = { sent: 'Sent', queued: 'Queued', failed: 'Failed', skipped: 'Skipped' };
+          return badge(labels[status] || status, map[status] || '');
+        }
+
+        /* ---------- Header ---------- */
+        function renderTop() {
+          var host = $('top-actions');
+          host.textContent = '';
+          var mode = state.setup ? state.setup.paymentsMode : null;
+          var pillText = 'Loading…';
+          var pillClass = 'mode-pill';
+          if (mode === 'stripe') {
+            pillText = state.setup.stripeLive ? 'Live payments · Stripe' : 'Test payments · Stripe';
+            pillClass += state.setup.stripeLive ? ' live' : '';
+          } else if (mode === 'demo') {
+            pillText = 'Demo mode · no payments';
+            pillClass += ' demo';
+          } else if (mode === 'unavailable') {
+            pillText = 'Payments not configured';
+            pillClass += ' unavailable';
+          }
+          host.append(
+            el('span', { class: pillClass, text: pillText }),
+            el('button', {
+              class: 'btn dark small',
+              type: 'button',
+              text: 'Refresh',
+              on: {
+                click: function () {
+                  loadOrders({ silent: false });
+                },
+              },
+            }),
+            el('a', { class: 'btn dark small', href: '/api/admin/export.csv', text: 'Export CSV' }),
+            el('a', { class: 'btn dark small', href: '/', target: '_blank', rel: 'noopener', text: 'View store ↗' })
+          );
+        }
+
+        /* ---------- Setup panel ---------- */
+        function renderSetup() {
+          var host = $('setup-grid');
+          host.textContent = '';
+          var setup = state.setup;
+          if (!setup) {
+            host.append(el('p', { class: 'muted small-text', text: 'Loading setup status…' }));
+            return;
+          }
+
+          var items = [];
+
+          var blockers = setup.stripeBlockers || [];
+          var blockerText = blockers.join(' ');
+
+          if (setup.paymentsMode === 'stripe') {
+            items.push({
+              tone: 'ok',
+              mark: '✓',
+              title: 'Stripe ' + (setup.stripeLive ? 'live' : 'test') + ' checkout is enabled',
+              detail:
+                'Stripe keys and the webhook secret are set. Place one small ' +
+                (setup.stripeLive ? 'live ' : 'test ') +
+                'order and check it appears here to confirm everything works end to end.',
+            });
+          } else if (setup.paymentsMode === 'demo') {
+            items.push({
+              tone: 'warn',
+              mark: '!',
+              title: 'Demo checkout only',
+              detail: blockerText || 'Stripe keys are not set. Buyers cannot pay until checkout is configured.',
+            });
+          } else {
+            items.push({
+              tone: 'bad',
+              mark: '×',
+              title: 'Payments are unavailable',
+              detail:
+                (blockerText || 'Stripe checkout is not configured.') +
+                ' Fix luma-store/.env, then restart the server.',
+            });
+          }
+
+          if (setup.stripeSandbox) {
+            items.push({
+              tone: 'warn',
+              mark: '!',
+              title: 'Temporary Stripe sandbox',
+              detail:
+                'Test cards only; no real money moves. ' +
+                (setup.stripeSandboxExpiresAt
+                  ? 'This sandbox expires on ' + setup.stripeSandboxExpiresAt + '. '
+                  : 'Sandboxes expire about 7 days after creation. ') +
+                'Claim it from luma-store/data/stripe-sandbox-claim.txt, then replace the temporary key with a regular sandbox key or live keys.',
+            });
+          }
+
+          if (setup.webhookConfigured && setup.paymentsMode === 'stripe') {
+            items.push({
+              tone: 'ok',
+              mark: '✓',
+              title: 'Stripe webhook signing secret is set',
+              detail: 'Paid orders are recorded by webhook, with the success page as a backup check.',
+            });
+          } else {
+            items.push({
+              tone: setup.webhookConfigured ? 'info' : 'warn',
+              mark: setup.webhookConfigured ? 'i' : '!',
+              title: setup.webhookConfigured
+                ? 'Stripe webhook secret is set'
+                : 'Stripe webhook signing secret is missing',
+              detail: setup.webhookConfigured
+                ? 'The webhook starts accepting events when checkout is enabled.'
+                : 'Set STRIPE_WEBHOOK_SECRET from Stripe Dashboard → Webhooks (or from stripe listen in test mode). Checkout stays off until it is set.',
+            });
+          }
+
+          if (setup.emailConfigured) {
+            items.push({
+              tone: 'ok',
+              mark: '✓',
+              title: 'Resend API key is set',
+              detail:
+                'Emails send from ' +
+                setup.emailFrom +
+                ' once the key and sending domain are valid. Failed or skipped emails can be retried from any order.',
+            });
+          } else {
+            items.push({
+              tone: 'warn',
+              mark: '!',
+              title: 'Email outbox only',
+              detail: 'RESEND_API_KEY is not set. Emails are saved as skipped — add the key, set SUPPORT_EMAIL, restart, then press “Retry failed emails”.',
+            });
+          }
+
+          if (setup.ownerEmailConfigured) {
+            items.push({
+              tone: 'ok',
+              mark: '✓',
+              title: 'Owner alert email is set',
+              detail: 'New-order alerts are addressed to ' + setup.ownerEmail + '.',
+            });
+          } else {
+            items.push({
+              tone: 'warn',
+              mark: '!',
+              title: 'Owner alerts are off',
+              detail: 'Set OWNER_EMAIL in .env to get an email for every new paid order.',
+            });
+          }
+
+          if (setup.supplierConfigured) {
+            items.push({
+              tone: 'ok',
+              mark: '✓',
+              title: 'Supplier auto-dispatch is configured',
+              detail:
+                (setup.supplierName ? setup.supplierName + ' · ' : '') +
+                'Paid Stripe orders are posted to your supplier webhook automatically.',
+            });
+          } else if (setup.supplierUrlConfigured) {
+            items.push({
+              tone: 'warn',
+              mark: '!',
+              title: 'Supplier webhook secret missing',
+              detail:
+                'SUPPLIER_WEBHOOK_URL is set but SUPPLIER_WEBHOOK_SECRET is empty. Add the shared secret to turn on signed dispatch; manual fulfilment is used meanwhile.',
+            });
+          } else {
+            items.push({
+              tone: 'info',
+              mark: 'i',
+              title: 'Manual supplier dispatch',
+              detail: 'No supplier webhook is set. Fulfil from here and use Export CSV for your supplier.',
+            });
+          }
+
+          var placeholderSupport = /\.example$/i.test(setup.supportEmail || '');
+          items.push({
+            tone: placeholderSupport ? 'warn' : 'info',
+            mark: placeholderSupport ? '!' : 'i',
+            title: 'Checkout settings',
+            detail:
+              'Automatic tax: ' +
+              (setup.automaticTax ? 'on' : 'off') +
+              ' · Promo codes: ' +
+              (setup.allowPromotionCodes ? 'on' : 'off') +
+              ' · Ships to: ' +
+              (setup.shippingCountries || []).join(', ') +
+              ' · Support email: ' +
+              setup.supportEmail +
+              (placeholderSupport ? ' — set SUPPORT_EMAIL to your real inbox before launch.' : ''),
+          });
+
+          items.forEach(function (item) {
+            host.append(
+              el(
+                'div',
+                { class: 'setup-item ' + item.tone },
+                el('span', { class: 'setup-dot', 'aria-hidden': 'true', text: item.mark }),
+                el('div', {}, el('strong', { text: item.title }), el('span', { text: item.detail }))
+              )
+            );
+          });
+        }
+
+        /* ---------- Stats ---------- */
+        function renderStats() {
+          var host = $('stats');
+          host.textContent = '';
+          var stats = state.stats || { paidOrders: 0, revenueCents: 0, processingOrders: 0, fulfilledOrders: 0, demoOrders: 0 };
+          var cards = [
+            { label: 'Paid revenue', value: money(stats.revenueCents), note: stats.paidOrders + ' paid Stripe order' + (stats.paidOrders === 1 ? '' : 's') + ' (minus refunds)' },
+            { label: 'To fulfil', value: String(stats.processingOrders), note: 'Paid orders waiting for tracking' },
+            { label: 'Fulfilled', value: String(stats.fulfilledOrders), note: 'All orders marked fulfilled' },
+            { label: 'Demo orders', value: String(stats.demoOrders), note: 'No money taken' },
+          ];
+          cards.forEach(function (card) {
+            host.append(
+              el(
+                'div',
+                { class: 'stat' },
+                el('p', { class: 'stat-label', text: card.label }),
+                el('p', { class: 'stat-value', text: card.value }),
+                el('p', { class: 'stat-note', text: card.note })
+              )
+            );
+          });
+        }
+
+        /* ---------- Filters and table ---------- */
+        function renderFilters() {
+          var host = $('filters');
+          host.textContent = '';
+          FILTERS.forEach(function (filter) {
+            host.append(
+              el('button', {
+                class: 'filter-btn',
+                type: 'button',
+                role: 'tab',
+                'aria-selected': state.filter === filter.id ? 'true' : 'false',
+                text: filter.label,
+                on: {
+                  click: function () {
+                    if (state.filter === filter.id) return;
+                    state.filter = filter.id;
+                    renderFilters();
+                    loadOrders({ silent: false });
+                  },
+                },
+              })
+            );
+          });
+        }
+
+        function renderOrders() {
+          var host = $('orders-body');
+          host.textContent = '';
+
+          if (state.loading) {
+            host.append(el('div', { class: 'loading-box', text: 'Loading orders…' }));
+            return;
+          }
+          if (state.error) {
+            host.append(
+              el(
+                'div',
+                { class: 'error-box' },
+                el('strong', { text: 'Could not load orders' }),
+                el('p', { text: state.error }),
+                el('button', {
+                  class: 'btn primary small',
+                  type: 'button',
+                  text: 'Try again',
+                  on: {
+                    click: function () {
+                      loadOrders({ silent: false });
+                    },
+                  },
+                })
+              )
+            );
+            return;
+          }
+
+          if (state.setup && state.setup.paymentsMode === 'demo' && state.filter === 'all' && !state.query) {
+            host.append(
+              el(
+                'div',
+                { class: 'notice demo', style: 'margin:14px 16px 0;' },
+                'Preview mode: new orders are demo orders. No payment is taken and no customer email is sent. Add Stripe keys to switch to real checkout.'
+              )
+            );
+          }
+
+          if (!state.orders.length) {
+            host.append(
+              el(
+                'div',
+                { class: 'empty' },
+                el('strong', { text: 'No orders here yet' }),
+                el('p', {
+                  text: state.query
+                    ? 'No order matches “' + state.query + '”. Try a different search.'
+                    : 'New paid orders will appear here the moment Stripe confirms payment.',
+                })
+              )
+            );
+            return;
+          }
+
+          var tbody = el('tbody');
+          state.orders.forEach(function (order) {
+            var customerName = order.customerName || (order.paymentMode === 'demo' ? 'Demo order' : 'Name not provided');
+            var customerSub = order.email || (order.paymentMode === 'demo' ? 'No payment · no emails' : 'No email');
+            var units = order.unitCount || 0;
+            var tds = [
+              el('td', {}, el('div', { class: 'order-num', text: order.orderNumber }), el('div', { class: 'order-date', text: shortDate(order.createdAt) })),
+              el('td', {}, el('div', { class: 'cell-main', text: customerName }), el('div', { class: 'cell-sub', text: customerSub })),
+              el(
+                'td',
+                {},
+                el('div', { class: 'cell-main', text: units + (units === 1 ? ' unit' : ' units') }),
+                el('div', { class: 'cell-sub', text: order.deliveryMethod === 'express' ? 'Express delivery' : 'Standard delivery' })
+              ),
+              el('td', {}, el('div', { class: 'order-num', text: money(order.totalCents, order.currency) })),
+              el(
+                'td',
+                {},
+                el(
+                  'div',
+                  { class: 'cell-stack' },
+                  paymentBadge(order),
+                  order.paymentMode === 'stripe' && order.supplierStatus !== 'not_configured' ? supplierBadge(order) : null
+                )
+              ),
+              el('td', {}, el('div', { class: 'cell-stack' }, statusBadge(order))),
+              el(
+                'td',
+                { style: 'text-align:right;' },
+                el('button', {
+                  class: 'btn small' + (order.paymentMode === 'stripe' && order.status === 'processing' ? ' primary' : ''),
+                  type: 'button',
+                  text: order.paymentMode === 'stripe' && order.status === 'processing' ? 'Open & fulfil' : 'Open',
+                  'aria-label': 'Open order ' + order.orderNumber,
+                  on: {
+                    click: function () {
+                      openOrder(order.id);
+                    },
+                  },
+                })
+              ),
+            ];
+            tbody.append(
+              el(
+                'tr',
+                {
+                  style: 'cursor:pointer;',
+                  on: {
+                    click: function (event) {
+                      if (event.target.closest('button, a')) return;
+                      openOrder(order.id);
+                    },
+                  },
+                },
+                tds
+              )
+            );
+          });
+
+          host.append(
+            el(
+              'div',
+              { class: 'table-wrap' },
+              el(
+                'table',
+                { class: 'orders-table' },
+                el(
+                  'thead',
+                  {},
+                  el(
+                    'tr',
+                    {},
+                    ['Order', 'Customer', 'Items', 'Total', 'Payment', 'Fulfilment', ''].map(function (label, index) {
+                      return el('th', { scope: 'col', text: label, style: index === 6 ? 'text-align:right;' : null });
+                    })
+                  )
+                ),
+                tbody
+              )
+            )
+          );
+        }
+
+        /* ---------- Data loading ---------- */
+        async function loadOrders(options) {
+          var opts = options || {};
+          if (!opts.silent) {
+            state.loading = true;
+            state.error = null;
+            renderOrders();
+          }
+          try {
+            var params = new URLSearchParams();
+            if (state.filter !== 'all') params.set('filter', state.filter);
+            if (state.query) params.set('q', state.query);
+            var queryString = params.toString();
+            var data = await api('/api/admin/orders' + (queryString ? '?' + queryString : ''));
+            state.orders = data.orders || [];
+            state.stats = data.stats || null;
+            state.setup = data.setup || null;
+            state.loading = false;
+            state.error = null;
+            state.lastLoadedAt = new Date();
+            renderTop();
+            renderSetup();
+            renderStats();
+            renderOrders();
+          } catch (error) {
+            state.loading = false;
+            state.error = error.message;
+            renderTop();
+            renderSetup();
+            renderStats();
+            renderOrders();
+            if (opts.silent) toast(error.message, true);
+          }
+        }
+
+        async function loadDetail(id, options) {
+          var opts = options || {};
+          state.selectedId = id;
+          if (!opts.silent) {
+            state.selected = null;
+            state.drawerLoading = true;
+            state.drawerError = null;
+            renderDrawer();
+          }
+          try {
+            var data = await api('/api/admin/orders/' + encodeURIComponent(id));
+            if (state.selectedId !== id) return;
+            state.selected = data.order;
+            state.drawerLoading = false;
+            state.drawerError = null;
+            renderDrawer();
+          } catch (error) {
+            if (state.selectedId !== id) return;
+            state.drawerLoading = false;
+            state.drawerError = error.message;
+            renderDrawer();
+          }
+        }
+
+        function openOrder(id) {
+          state.editingTracking = false;
+          loadDetail(id);
+        }
+
+        function closeDrawer() {
+          state.selectedId = null;
+          state.selected = null;
+          state.drawerLoading = false;
+          state.drawerError = null;
+          state.editingTracking = false;
+          renderDrawer();
+          if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+        }
+
+        var lastFocused = null;
+
+        async function runAction(path, body, button, successMessage) {
+          var original = button.textContent;
+          button.disabled = true;
+          button.textContent = 'Working…';
+          try {
+            var data = await api(path, { method: 'POST', body: JSON.stringify(body || {}) });
+            if (data && data.order) {
+              state.selected = data.order;
+              renderDrawer();
+            }
+            toast(successMessage(data));
+            loadOrders({ silent: true });
+            if (state.selectedId) loadDetail(state.selectedId, { silent: true });
+          } catch (error) {
+            toast(error.message, true);
+            if (button.isConnected) {
+              button.disabled = false;
+              button.textContent = original;
+            }
+            if (state.selectedId) loadDetail(state.selectedId, { silent: true });
+            loadOrders({ silent: true });
+          }
+        }
+
+        /* ---------- Drawer ---------- */
+        function renderDrawer() {
+          var root = $('drawer-root');
+          root.textContent = '';
+          if (!state.selectedId) return;
+
+          var drawer = el('aside', {
+            class: 'drawer',
+            role: 'dialog',
+            'aria-modal': 'true',
+            'aria-label': 'Order details',
+          });
+          var head = el(
+            'div',
+            { class: 'drawer-head' },
+            el(
+              'div',
+              {},
+              el('p', { class: 'eyebrow', style: 'margin-bottom:4px;', text: 'Order' }),
+              el('h2', { text: state.selected ? state.selected.orderNumber : 'Loading…' })
+            ),
+            el('button', {
+              class: 'icon-btn',
+              type: 'button',
+              'aria-label': 'Close order details',
+              text: '×',
+              on: { click: closeDrawer },
+            })
+          );
+          drawer.append(head);
+
+          var body = el('div', { class: 'drawer-body' });
+          drawer.append(body);
+
+          if (state.drawerLoading && !state.selected) {
+            body.append(el('div', { class: 'loading-box', text: 'Loading order details…' }));
+          } else if (state.drawerError && !state.selected) {
+            body.append(
+              el(
+                'div',
+                { class: 'error-box' },
+                el('strong', { text: 'Could not load this order' }),
+                el('p', { text: state.drawerError }),
+                el('button', {
+                  class: 'btn primary small',
+                  type: 'button',
+                  text: 'Try again',
+                  on: { click: function () { loadDetail(state.selectedId); } },
+                })
+              )
+            );
+          } else if (state.selected) {
+            body.append.apply(body, buildDrawerSections(state.selected));
+          }
+
+          var backdrop = el(
+            'div',
+            {
+              class: 'drawer-backdrop',
+              on: {
+                click: function (event) {
+                  if (event.target === backdrop) closeDrawer();
+                },
+              },
+            },
+            drawer
+          );
+          root.append(backdrop);
+          document.body.style.overflow = 'hidden';
+          var closeBtn = drawer.querySelector('.icon-btn');
+          if (closeBtn) closeBtn.focus();
+        }
+
+        function shippingSuccessMessage(data, doneText) {
+          var emails = (data.order && data.order.emails) || [];
+          var shipping = emails
+            .filter(function (email) {
+              return email.kind === 'shipping_confirmation';
+            })
+            .slice(-1)[0];
+          if (!shipping) return doneText + '.';
+          if (shipping.status === 'sent') return doneText + '. Tracking email sent.';
+          if (shipping.status === 'failed') return doneText + ', but the tracking email failed. Retry it below.';
+          return doneText + '. Tracking email is queued and will send once Resend is connected.';
+        }
+
+        function buildTrackingForm(order, options) {
+          var opts = options || {};
+          var isStripe = order.paymentMode === 'stripe';
+          var isDemo = order.paymentMode === 'demo';
+          var form = el('form', { class: 'form-grid', novalidate: true });
+          var trackingInput = el('input', {
+            id: 'tracking-number',
+            name: 'trackingNumber',
+            type: 'text',
+            maxlength: '80',
+            autocomplete: 'off',
+            value: opts.trackingNumber || '',
+            placeholder: isDemo ? 'Optional for demo orders' : 'e.g. 9400 1000 0000 0000 0000 00',
+            required: isStripe,
+          });
+          var carrierSelect = el(
+            'select',
+            { id: 'tracking-carrier', name: 'trackingCarrier' },
+            ['', 'USPS', 'UPS', 'FedEx', 'DHL', 'Other'].map(function (value) {
+              return el('option', { value: value, text: value || 'Select carrier (optional)' });
+            })
+          );
+          carrierSelect.value = opts.trackingCarrier || '';
+          var urlInput = el('input', {
+            id: 'tracking-url',
+            name: 'trackingUrl',
+            type: 'url',
+            maxlength: '400',
+            autocomplete: 'off',
+            value: opts.trackingUrl || '',
+            placeholder: 'https://… (optional, built automatically for major carriers)',
+          });
+          var submitBtn = el('button', { class: 'btn primary', type: 'submit', text: opts.submitLabel });
+          var errorNote = el('p', {
+            class: 'small-text',
+            style: 'display:none;margin:0;color:var(--danger);',
+            role: 'alert',
+          });
+
+          form.append(
+            el(
+              'div',
+              { class: 'field' },
+              el('label', { for: 'tracking-number', text: 'Tracking number' + (isStripe ? '' : ' (optional)') }),
+              trackingInput
+            ),
+            el(
+              'div',
+              { class: 'form-row' },
+              el('div', { class: 'field' }, el('label', { for: 'tracking-carrier', text: 'Carrier' }), carrierSelect),
+              el('div', { class: 'field' }, el('label', { for: 'tracking-url', text: 'Tracking URL (optional)' }), urlInput)
+            ),
+            el('p', {
+              class: 'muted small-text',
+              style: 'margin:0;',
+              text:
+                isStripe && order.email
+                  ? 'The customer gets a shipping email with this tracking info.'
+                  : isStripe
+                    ? 'No customer email is stored for this order, so no shipping email will be sent.'
+                    : 'Demo orders do not send emails.',
+            }),
+            errorNote
+          );
+
+          var actionRow = el('div', { class: 'action-row' }, submitBtn);
+          if (typeof opts.onCancel === 'function') {
+            actionRow.append(
+              el('button', {
+                class: 'btn small ghost',
+                type: 'button',
+                text: 'Cancel',
+                on: { click: opts.onCancel },
+              })
+            );
+          }
+          form.append(actionRow);
+
+          form.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var trackingNumber = trackingInput.value.trim();
+            var trackingCarrier = carrierSelect.value;
+            var trackingUrl = urlInput.value.trim();
+            errorNote.style.display = 'none';
+            if (isStripe && trackingNumber.length < 4) {
+              errorNote.textContent = 'Enter a tracking number with at least 4 characters.';
+              errorNote.style.display = 'block';
+              trackingInput.focus();
+              return;
+            }
+            if (trackingUrl && !/^https?:\/\//i.test(trackingUrl)) {
+              errorNote.textContent = 'Tracking URL must start with http:// or https://.';
+              errorNote.style.display = 'block';
+              urlInput.focus();
+              return;
+            }
+            if (typeof opts.beforeSubmit === 'function') opts.beforeSubmit();
+            runAction(
+              opts.endpoint,
+              { trackingNumber: trackingNumber, trackingCarrier: trackingCarrier, trackingUrl: trackingUrl },
+              submitBtn,
+              opts.successMessage
+            );
+          });
+
+          return form;
+        }
+
+        function buildDrawerSections(order) {
+          var sections = [];
+          var setup = state.setup || {};
+          var isDemo = order.paymentMode === 'demo';
+          var isStripe = order.paymentMode === 'stripe';
+
+          var badges = el(
+            'div',
+            { class: 'cell-stack' },
+            statusBadge(order),
+            paymentBadge(order),
+            badge(order.deliveryMethod === 'express' ? 'Express delivery' : 'Standard delivery', ''),
+            badge('Placed ' + dateLabel(order.createdAt), '')
+          );
+          sections.push(badges);
+
+          if (isDemo) {
+            sections.push(
+              el(
+                'div',
+                { class: 'notice demo small-text' },
+                'This is a demo order from preview mode. No payment was taken, no customer emails were queued, and nothing was sent to a supplier. Mark it fulfilled only to test the dashboard.'
+              )
+            );
+          }
+          if (order.status === 'refunded') {
+            sections.push(
+              el(
+                'div',
+                { class: 'notice small-text' },
+                'This payment was refunded in Stripe. Keep your refund receipt for your records. No further fulfilment is needed.'
+              )
+            );
+          } else if (order.paymentStatus === 'partially_refunded') {
+            sections.push(
+              el(
+                'div',
+                { class: 'notice small-text' },
+                'A partial refund of ' +
+                  money(order.refundedCents, order.currency) +
+                  ' was recorded in Stripe. This order can still be fulfilled.'
+              )
+            );
+          }
+
+          /* Customer & shipping */
+          var customerSection = el('div', { class: 'drawer-section' }, el('h3', { text: 'Customer & shipping' }));
+          if (order.shipping) {
+            var addressText = [
+              order.shipping.line1,
+              order.shipping.line2,
+              order.shipping.city,
+              order.shipping.state,
+              order.shipping.postalCode,
+              order.shipping.country,
+            ]
+              .filter(Boolean)
+              .join(', ');
+            var dl = el('dl', { class: 'kv' });
+            dl.append(
+              el('dt', { text: 'Name' }),
+              el('dd', { text: order.shipping.name || order.customerName || '—' }),
+              el('dt', { text: 'Email' }),
+              el('dd', {}, order.email ? el('a', { href: 'mailto:' + order.email, text: order.email }) : '—'),
+              el('dt', { text: 'Phone' }),
+              el('dd', { text: order.phone || '—' }),
+              el('dt', { text: 'Ship to' }),
+              el('dd', { text: addressText || '—' }),
+              el('dt', { text: 'Delivery' }),
+              el(
+                'dd',
+                { text: (order.deliveryMethod === 'express' ? 'Express (2–4 business days)' : 'Standard (5–8 business days)') }
+              )
+            );
+            customerSection.append(dl);
+          } else {
+            customerSection.append(
+              el('p', { class: 'muted small-text', style: 'margin:0;', text: 'No shipping details were collected for this demo order.' })
+            );
+          }
+          sections.push(customerSection);
+
+          /* Items & totals */
+          var itemsSection = el('div', { class: 'drawer-section' }, el('h3', { text: 'Items' }));
+          (order.items || []).forEach(function (item) {
+            itemsSection.append(
+              el(
+                'div',
+                { class: 'item-line' },
+                el(
+                  'div',
+                  {},
+                  item.name + ' · ' + item.colorName,
+                  el('small', { text: item.bundleName + ' · Qty ' + item.quantity })
+                ),
+                el('div', { text: money(item.totalCents, order.currency) })
+              )
+            );
+          });
+          var totals = el('div', { class: 'totals' });
+          totals.append(
+            el('div', {}, el('span', { text: 'Subtotal' }), el('span', { text: money(order.subtotalCents, order.currency) })),
+            el(
+              'div',
+              {},
+              el('span', { text: 'Shipping' }),
+              el('span', { text: order.shippingCents === 0 ? 'Free' : money(order.shippingCents, order.currency) })
+            )
+          );
+          if (order.discountCents > 0) {
+            totals.append(
+              el('div', {}, el('span', { text: 'Discount' }), el('span', { text: '−' + money(order.discountCents, order.currency) }))
+            );
+          }
+          if (order.taxCents > 0) {
+            totals.append(
+              el('div', {}, el('span', { text: 'Tax' }), el('span', { text: money(order.taxCents, order.currency) }))
+            );
+          }
+          totals.append(
+            el('div', { class: 'grand' }, el('span', { text: 'Total' }), el('span', { text: money(order.totalCents, order.currency) }))
+          );
+          if (order.refundedCents > 0) {
+            totals.append(
+              el(
+                'div',
+                { style: 'color:var(--danger);' },
+                el('span', { text: 'Refunded' }),
+                el('span', { text: '−' + money(order.refundedCents, order.currency) })
+              )
+            );
+          }
+          itemsSection.append(totals);
+          sections.push(itemsSection);
+
+          /* Supplier (Stripe orders only) */
+          if (isStripe) {
+            var supplierSection = el('div', { class: 'drawer-section' }, el('h3', { text: 'Supplier dispatch' }));
+            var supplierKv = el('dl', { class: 'kv' });
+            supplierKv.append(
+              el('dt', { text: 'Status' }),
+              el('dd', {}, badge(supplierLabel(order.supplierStatus), order.supplierStatus === 'submitted' ? 'submitted' : order.supplierStatus === 'failed' ? 'failed' : order.supplierStatus === 'sending' || order.supplierStatus === 'pending' ? 'pending' : '')),
+              el('dt', { text: 'Reference' }),
+              el('dd', { text: order.supplierReference || '—' })
+            );
+            supplierSection.append(supplierKv);
+            if (setup.supplierConfigured) {
+              if (order.supplierStatus === 'failed') {
+                var lastFailure = (order.events || []).filter(function (e) { return e.type === 'supplier'; }).slice(-1)[0];
+                if (lastFailure) {
+                  supplierSection.append(
+                    el('p', { class: 'muted small-text', style: 'margin:8px 0 0;', text: lastFailure.message })
+                  );
+                }
+                var retrySupplierBtn = el('button', {
+                  class: 'btn small',
+                  type: 'button',
+                  text: order.supplierStatus === 'failed' ? 'Retry supplier' : 'Resend to supplier',
+                  on: {
+                    click: function () {
+                      runAction(
+                        '/api/admin/orders/' + encodeURIComponent(order.id) + '/retry-supplier',
+                        {},
+                        retrySupplierBtn,
+                        function (data) {
+                          return data.order && data.order.supplierStatus === 'submitted'
+                            ? 'Order sent to the supplier.'
+                            : 'Supplier request finished. Check the status.';
+                        }
+                      );
+                    },
+                  },
+                });
+                supplierSection.append(el('div', { class: 'action-row' }, retrySupplierBtn));
+              } else if (order.supplierStatus !== 'submitted') {
+                var sendBtn = el('button', {
+                  class: 'btn small',
+                  type: 'button',
+                  text: 'Send to supplier now',
+                  on: {
+                    click: function () {
+                      runAction(
+                        '/api/admin/orders/' + encodeURIComponent(order.id) + '/retry-supplier',
+                        {},
+                        sendBtn,
+                        function () {
+                          return 'Order sent to the supplier.';
+                        }
+                      );
+                    },
+                  },
+                });
+                supplierSection.append(el('div', { class: 'action-row' }, sendBtn));
+              } else {
+                var resendBtn = el('button', {
+                  class: 'btn small ghost',
+                  type: 'button',
+                  text: 'Send again',
+                  on: {
+                    click: function () {
+                      runAction(
+                        '/api/admin/orders/' + encodeURIComponent(order.id) + '/retry-supplier',
+                        {},
+                        resendBtn,
+                        function () {
+                          return 'Order sent to the supplier again.';
+                        }
+                      );
+                    },
+                  },
+                });
+                supplierSection.append(el('div', { class: 'action-row' }, resendBtn));
+              }
+            } else {
+              supplierSection.append(
+                el('p', {
+                  class: 'muted small-text',
+                  style: 'margin:8px 0 0;',
+                  text: setup.supplierUrlConfigured
+                    ? 'SUPPLIER_WEBHOOK_SECRET is missing, so supplier dispatch is off. Add it and restart, or pack and ship manually. Use Export CSV in the header for a supplier-ready order list.'
+                    : 'No supplier webhook is set. Pack and ship with your supplier, then add tracking below. Use Export CSV in the header for a supplier-ready order list.',
+                })
+              );
+            }
+            sections.push(supplierSection);
+          }
+
+          /* Fulfilment */
+          var fulfilSection = el('div', { class: 'drawer-section' }, el('h3', { text: 'Fulfilment & tracking' }));
+          if (order.fulfillmentStatus === 'fulfilled') {
+            var fulfilKv = el('dl', { class: 'kv' });
+            fulfilKv.append(
+              el('dt', { text: 'Fulfilled' }),
+              el('dd', { text: dateLabel(order.fulfilledAt) }),
+              el('dt', { text: 'Carrier' }),
+              el('dd', { text: order.trackingCarrier || '—' }),
+              el('dt', { text: 'Tracking' }),
+              el('dd', { text: order.trackingNumber || '—' }),
+              el('dt', { text: 'Track link' }),
+              el(
+                'dd',
+                {},
+                order.trackingUrl
+                  ? el('a', { href: order.trackingUrl, target: '_blank', rel: 'noopener noreferrer', text: 'Open tracking link ↗' })
+                  : '—'
+              )
+            );
+            fulfilSection.append(fulfilKv);
+            if (isStripe) {
+              if (!state.editingTracking) {
+                var editTrackingBtn = el('button', {
+                  class: 'btn small',
+                  type: 'button',
+                  text: 'Edit tracking & resend email',
+                  on: {
+                    click: function () {
+                      state.editingTracking = true;
+                      renderDrawer();
+                    },
+                  },
+                });
+                fulfilSection.append(el('div', { class: 'action-row' }, editTrackingBtn));
+              } else {
+                fulfilSection.append(
+                  buildTrackingForm(order, {
+                    trackingNumber: order.trackingNumber || '',
+                    trackingCarrier: order.trackingCarrier || '',
+                    trackingUrl: order.trackingUrl || '',
+                    submitLabel: 'Save tracking & resend email',
+                    endpoint: '/api/admin/orders/' + encodeURIComponent(order.id) + '/tracking',
+                    beforeSubmit: function () {
+                      state.editingTracking = false;
+                    },
+                    onCancel: function () {
+                      state.editingTracking = false;
+                      renderDrawer();
+                    },
+                    successMessage: function (data) {
+                      return shippingSuccessMessage(data, 'Tracking updated');
+                    },
+                  })
+                );
+              }
+            }
+          } else if (order.status === 'refunded') {
+            fulfilSection.append(el('p', { class: 'muted small-text', style: 'margin:0;', text: 'Refunded orders cannot be fulfilled.' }));
+          } else {
+            fulfilSection.append(
+              buildTrackingForm(order, {
+                submitLabel: isStripe ? 'Mark fulfilled & email tracking' : 'Mark demo order fulfilled',
+                endpoint: '/api/admin/orders/' + encodeURIComponent(order.id) + '/fulfill',
+                successMessage: function (data) {
+                  return shippingSuccessMessage(data, 'Order marked fulfilled');
+                },
+              })
+            );
+          }
+          sections.push(fulfilSection);
+
+          /* Emails */
+          var emailsSection = el('div', { class: 'drawer-section' }, el('h3', { text: 'Emails' }));
+          var emails = order.emails || [];
+          if (!emails.length) {
+            emailsSection.append(
+              el('p', {
+                class: 'muted small-text',
+                style: 'margin:0;',
+                text: isDemo
+                  ? 'No emails are sent for demo orders.'
+                  : 'No emails queued for this order yet. Customer emails are added when the order is paid and when tracking is saved.',
+              })
+            );
+          } else {
+            emails.forEach(function (email) {
+              var metaParts = [email.toEmail, email.kind.replaceAll('_', ' ')];
+              if (email.sentAt) metaParts.push('sent ' + shortDate(email.sentAt));
+              var row = el(
+                'div',
+                { class: 'email-row' },
+                el(
+                  'div',
+                  {},
+                  el('div', { class: 'cell-main', text: email.subject }),
+                  el('div', { class: 'email-meta', text: metaParts.join(' · ') }),
+                  email.error ? el('div', { class: 'email-meta', style: 'color:var(--danger);', text: email.error }) : null
+                ),
+                emailBadge(email.status)
+              );
+              emailsSection.append(row);
+            });
+            var needsRetry = emails.some(function (e) { return e.status === 'failed' || e.status === 'skipped'; });
+            if (needsRetry) {
+              var retryEmailsBtn = el('button', {
+                class: 'btn small',
+                type: 'button',
+                text: 'Retry failed emails',
+                on: {
+                  click: function () {
+                    runAction(
+                      '/api/admin/orders/' + encodeURIComponent(order.id) + '/retry-emails',
+                      {},
+                      retryEmailsBtn,
+                      function (data) {
+                        var list = (data.order && data.order.emails) || [];
+                        var bad = list.filter(function (e) { return e.status === 'failed' || e.status === 'skipped'; });
+                        if (!bad.length) return 'All queued emails were sent.';
+                        return bad.length + ' email' + (bad.length === 1 ? '' : 's') + ' still need attention. Check the status above.';
+                      }
+                    );
+                  },
+                },
+              });
+              emailsSection.append(el('div', { class: 'action-row' }, retryEmailsBtn));
+              if (!setup.emailConfigured) {
+                emailsSection.append(
+                  el('p', {
+                    class: 'muted small-text',
+                    style: 'margin:8px 0 0;',
+                    text: 'Resend is not connected. Add RESEND_API_KEY to luma-store/.env, restart the server, then retry.',
+                  })
+                );
+              }
+            }
+          }
+          sections.push(emailsSection);
+
+          /* Timeline */
+          var eventsSection = el('div', { class: 'drawer-section' }, el('h3', { text: 'Timeline' }));
+          (order.events || [])
+            .slice()
+            .reverse()
+            .forEach(function (eventItem) {
+              eventsSection.append(
+                el(
+                  'div',
+                  { class: 'event-row' },
+                  el('div', {}, el('div', { class: 'cell-main', text: eventItem.message }), el('div', { class: 'event-message', text: eventItem.type })),
+                  el('time', { datetime: eventItem.createdAt, text: shortDate(eventItem.createdAt) })
+                )
+              );
+            });
+          if (!(order.events || []).length) {
+            eventsSection.append(el('p', { class: 'muted small-text', style: 'margin:0;', text: 'No events recorded yet.' }));
+          }
+          sections.push(eventsSection);
+
+          return sections;
+        }
+
+        /* ---------- Wiring ---------- */
+        $('search-form').addEventListener('submit', function (event) {
+          event.preventDefault();
+          state.query = $('search-input').value.trim().slice(0, 100);
+          loadOrders({ silent: false });
+        });
+
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && state.selectedId) {
+            closeDrawer();
+          }
+        });
+
+        // Focus trap for the order drawer.
+        document.addEventListener('keydown', function (event) {
+          if (event.key !== 'Tab' || !state.selectedId) return;
+          var drawer = document.querySelector('.drawer');
+          if (!drawer) return;
+          var focusable = Array.prototype.slice.call(
+            drawer.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+          );
+          if (!focusable.length) return;
+          var first = focusable[0];
+          var last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          } else if (!drawer.contains(document.activeElement)) {
+            event.preventDefault();
+            first.focus();
+          }
+        });
+
+        var originalRenderDrawer = renderDrawer;
+        renderDrawer = function () {
+          var hadDrawer = Boolean(state.selectedId);
+          originalRenderDrawer();
+          if (!hadDrawer) document.body.style.overflow = '';
+        };
+        var originalOpenOrder = openOrder;
+        openOrder = function (id) {
+          lastFocused = document.activeElement;
+          originalOpenOrder(id);
+        };
+
+        renderFilters();
+        renderTop();
+        renderSetup();
+        renderStats();
+        renderOrders();
+        loadOrders({ silent: false });
+
+        setInterval(function () {
+          if (document.hidden || state.selectedId || state.loading) return;
+          loadOrders({ silent: true });
+        }, 30000);
+      })();
+    </script>
+  </body>
+</html>
